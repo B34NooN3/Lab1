@@ -1,0 +1,40 @@
+﻿@model List<PublisherStats>
+@{
+    ViewData["Title"] = "Raport wydawców (ADO.NET)";
+}
+
+<h1>Raport wydawców (ADO.NET)</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Nazwa wydawcy..." />
+    </div>
+    <div class="col-auto">
+        <input type="number" name="top" value="@ViewBag.Top" min="1" max="500" class="form-control" style="width: 100px;" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtruj</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Wydawca</th>
+        <th>Liczba książek</th>
+        <th>Zakres lat</th>
+        <th>Średnia stron</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.BookCount</td>
+            <td>@(item.FirstYear == null ? "-" : $"{item.FirstYear} – {item.LastYear}")</td>
+            <td>@item.AvgPages.ToString("F1")</td>
+        </tr>
+    }
+    </tbody>
+</table>

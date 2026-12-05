@@ -1,0 +1,25 @@
+﻿@model PagedResult<Book>
+@{
+    var totalPages = Math.Max(1, (int)Math.Ceiling(Model.TotalCount / (double)Model.PageSize));
+    var search = ViewBag.Search as string;
+}
+
+<nav class="mt-3">
+    <ul class="pagination">
+        <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="1" asp-route-search="@search">&laquo;</a>
+        </li>
+        <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-search="@search">&lsaquo;</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">@Model.Page / @totalPages</span>
+        </li>
+        <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-search="@search">&rsaquo;</a>
+        </li>
+        <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@totalPages" asp-route-search="@search">&raquo;</a>
+        </li>
+    </ul>
+</nav>

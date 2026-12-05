@@ -4,7 +4,7 @@
 
 <h3>Top 5 najpopularniejszych ścieżek:</h3>
 <ul>
-    @if(Model != null)
+    @if (Model != null)
     {
         foreach (var path in Model)
         {
@@ -14,3 +14,18 @@
 </ul>
 
 <p>Przejdź do: <a asp-area="Admin" asp-controller="Authors" asp-action="Index">Zarządzanie autorami</a></p>
+
+<h3 class="mt-4">Scalanie wydawców (Gravity)</h3>
+<form asp-area="Admin" asp-controller="Dashboard" asp-action="MergePublishers" method="post" class="row g-2 align-items-end">
+    <div class="col-auto">
+        <label class="form-label">ID do usunięcia (fromId)</label>
+        <input type="number" name="fromId" class="form-control" required />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">ID docelowe (toId)</label>
+        <input type="number" name="toId" class="form-control" required />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-warning">Scal wydawców</button>
+    </div>
+</form>
