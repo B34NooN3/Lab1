@@ -3,6 +3,8 @@ using BookStore.Web.Filters;
 using BookStore.Web.Middleware;
 using BookStore.Web.Data;
 using Microsoft.EntityFrameworkCore;
+using BookStore.Web.Gravity.Data;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +15,9 @@ builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddSingleton<RequestStats>();
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<GravityContext>(o =>
+    o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
+
 
 builder.Services.AddScoped<IBookService, BookService>();
 var app = builder.Build();
