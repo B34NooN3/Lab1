@@ -50,6 +50,66 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/BookLanguages/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/BookLanguages/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/BookLanguages/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/BookLanguages/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/BookLanguages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rTGFuZ3VhZ2VzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Books/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Books/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Books/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Books/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Books/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xCb29rc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Publishers/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Publishers/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Publishers/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Publishers/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Areas/Gravity/Views/Publishers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcR3Jhdml0eVxWaWV3c1xQdWJsaXNoZXJzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/kubas/RiderProjects/BookStore.Web/BookStore.Web/Views/Book/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 

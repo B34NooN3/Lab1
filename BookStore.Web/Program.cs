@@ -55,6 +55,11 @@ app.MapControllerRoute(
     defaults: new { controller = "Book", action = "Docs" });
 
 //Lab 3
+app.MapAreaControllerRoute(
+    "gravity-area",
+    "Gravity",
+    "Gravity/{controller=Books}/{action=Index}/{id?}");
+
 app.MapControllerRoute(
     name: "admin-area",
     pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
