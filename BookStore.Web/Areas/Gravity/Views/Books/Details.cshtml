@@ -1,0 +1,59 @@
+@model BookStore.Web.Gravity.Models.Book
+
+@{
+    ViewData["Title"] = "Szczegóły książki";
+}
+
+<h1>Szczegóły książki</h1>
+
+<div>
+    <h4>@Model.Title</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Tytuł</dt>
+        <dd class="col-sm-10">@Model.Title</dd>
+
+        <dt class="col-sm-2">ISBN-13</dt>
+        <dd class="col-sm-10">@Model.Isbn13</dd>
+
+        <dt class="col-sm-2">Liczba stron</dt>
+        <dd class="col-sm-10">@Model.NumPages</dd>
+
+        <dt class="col-sm-2">Data wydania</dt>
+        <dd class="col-sm-10">@Model.PublicationDate</dd>
+
+        <dt class="col-sm-2">Język</dt>
+        <dd class="col-sm-10">@Model.Language?.LanguageName</dd>
+
+        <dt class="col-sm-2">Wydawca</dt>
+        <dd class="col-sm-10">@Model.Publisher?.PublisherName</dd>
+
+        <dt class="col-sm-2">Autorzy</dt>
+        <dd class="col-sm-10">
+            @foreach (var author in Model.Authors)
+            {
+                <div class="mb-2">
+                    <strong>@author.AuthorName</strong>
+                    @{
+                        var otherBooks = author.Books.Where(b => b.BookId != Model.BookId).ToList();
+                    }
+                    @if (otherBooks.Any())
+                    {
+                        <ul class="mb-0">
+                            @foreach (var other in otherBooks)
+                            {
+                                <li>
+                                    <a asp-action="Details" asp-route-id="@other.BookId">@other.Title</a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.BookId">Edytuj</a> |
+    <a asp-action="Index">Powrót do listy</a>
+</div>

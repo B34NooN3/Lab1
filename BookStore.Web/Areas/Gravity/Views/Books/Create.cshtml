@@ -1,0 +1,52 @@
+@model BookStore.Web.Gravity.Models.Book
+
+@{
+    ViewData["Title"] = "Dodaj książkę";
+}
+
+<h1>Dodaj książkę</h1>
+
+<h4>Książka</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label">Tytuł</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Isbn13" class="control-label">ISBN-13</label>
+                <input asp-for="Isbn13" class="form-control" />
+                <span asp-validation-for="Isbn13" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="LanguageId" class="control-label">Język</label>
+                <select asp-for="LanguageId" class="form-control" asp-items="ViewBag.LanguageId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="NumPages" class="control-label">Liczba stron</label>
+                <input asp-for="NumPages" class="form-control" />
+                <span asp-validation-for="NumPages" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PublicationDate" class="control-label">Data wydania</label>
+                <input asp-for="PublicationDate" class="form-control" />
+                <span asp-validation-for="PublicationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PublisherId" class="control-label">Wydawca</label>
+                <select asp-for="PublisherId" class="form-control" asp-items="ViewBag.PublisherId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Dodaj" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index">Powrót do listy</a>
+</div>

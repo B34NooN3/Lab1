@@ -1,0 +1,44 @@
+@model PagedResult<PublisherRow>
+@{
+    ViewData["Title"] = "Wydawcy";
+}
+
+<h1>Wydawcy</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj wydawcy..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Szukaj</button>
+    </div>
+    <div class="col-auto ms-auto">
+        <a asp-action="Create" class="btn btn-success">Dodaj wydawcę</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Wydawca</th>
+        <th>Liczba książek</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.PublisherName</td>
+            <td>@item.BookCount</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PublisherId">Edytuj</a> |
+                <a asp-action="Details" asp-route-id="@item.PublisherId">Szczegóły</a> |
+                <a asp-action="Delete" asp-route-id="@item.PublisherId">Usuń</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<partial name="_Pager" model="Model" />
