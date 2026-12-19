@@ -1,6 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# 
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.Web", "BookStore.Web\BookStore.Web.csproj", "{DAA16F6C-BD3B-4A41-8A50-A22042CB6727}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{6143DCFF-2C85-4A7B-9674-E2F081F75D90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.Tests", "tests\BookStore.Tests\BookStore.Tests.csproj", "{558E2C7D-9D0F-43E5-9144-95DAD43BDC1B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +17,12 @@ Global
 		{DAA16F6C-BD3B-4A41-8A50-A22042CB6727}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DAA16F6C-BD3B-4A41-8A50-A22042CB6727}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DAA16F6C-BD3B-4A41-8A50-A22042CB6727}.Release|Any CPU.Build.0 = Release|Any CPU
+		{558E2C7D-9D0F-43E5-9144-95DAD43BDC1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{558E2C7D-9D0F-43E5-9144-95DAD43BDC1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{558E2C7D-9D0F-43E5-9144-95DAD43BDC1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{558E2C7D-9D0F-43E5-9144-95DAD43BDC1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{558E2C7D-9D0F-43E5-9144-95DAD43BDC1B} = {6143DCFF-2C85-4A7B-9674-E2F081F75D90}
 	EndGlobalSection
 EndGlobal

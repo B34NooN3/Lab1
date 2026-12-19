@@ -1,0 +1,22 @@
+﻿@model BookStore.Web.Gravity.Models.Book
+@{
+    var selectedAuthors = ViewBag.SelectedAuthors as IEnumerable<BookStore.Web.Gravity.Models.Author>
+                          ?? Model?.Authors
+                          ?? Enumerable.Empty<BookStore.Web.Gravity.Models.Author>();
+}
+<div class="mb-3" data-lookup data-lookup-url="/api/gravity/authors" data-lookup-multiple="true">
+    <label for="AuthorIds" class="form-label">Autorzy</label>
+    <div class="input-group mb-1">
+        <input type="search" class="form-control" data-lookup-filter autocomplete="off"
+               placeholder="Fragment nazwiska autora, np. rowling" />
+        <button type="button" class="btn btn-outline-secondary" data-lookup-button>Szukaj</button>
+    </div>
+    <select id="AuthorIds" name="AuthorIds" multiple class="form-select" size="6">
+        @foreach (var a in selectedAuthors)
+        {
+            <option value="@a.AuthorId" selected>@a.AuthorName</option>
+        }
+    </select>
+    <div class="form-text" data-lookup-info>Wpisz co najmniej 2 znaki nazwiska autora.</div>
+    <span class="text-danger">@Html.ValidationMessage("AuthorIds")</span>
+</div>

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "OuFbMg0tZAKkVIDQQH/FXS4V01wsjbk1AXDp4CtHFUA=",
+  "Hash": "2WLYG2dJSNsZvLIfZ1LGu2kLOByL4Id+uh3g0bKoeV0=",
   "Source": "BookStore.Web",
   "BasePath": "_content/BookStore.Web",
   "Mode": "Default",
@@ -91,6 +91,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "C:\\Users\\kubas\\RiderProjects\\BookStore.Web\\BookStore.Web\\wwwroot\\js\\publisher-lookup.js",
+      "SourceId": "BookStore.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\kubas\\RiderProjects\\BookStore.Web\\BookStore.Web\\wwwroot\\",
+      "BasePath": "_content/BookStore.Web",
+      "RelativePath": "js/publisher-lookup.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\publisher-lookup.js"
     },
     {
       "Identity": "C:\\Users\\kubas\\RiderProjects\\BookStore.Web\\BookStore.Web\\wwwroot\\js\\site.js",

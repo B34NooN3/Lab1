@@ -1,171 +1,43 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 using BookStore.Web.Gravity.Data;
-using BookStore.Web.Gravity.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace BookStore.Web.Areas.Gravity.Controllers
+namespace BookStore.Web.Areas.Gravity.Controllers.Api;
+
+[ApiController]
+[Route("api/gravity/authors")]
+[Authorize]
+[Produces("application/json")]
+public class AuthorsApiController : ControllerBase
 {
-    [Area("Gravity")]
-    public class AuthorsController : Controller
+    private readonly GravityContext _db;
+
+    public AuthorsApiController(GravityContext db) => _db = db;
+
+    [HttpGet]
+    [ProducesResponseType(typeof(IEnumerable<AuthorOptionDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<IEnumerable<AuthorOptionDto>>> Search(
+        [FromQuery, Required, MinLength(2), MaxLength(100)] string name,
+        [FromQuery, Range(1, 50)] int limit = 20,
+        CancellationToken ct = default)
     {
-        private readonly GravityContext _context;
+        var escaped = name.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
+        var pattern = $"%{escaped}%";
 
-        public AuthorsController(GravityContext context)
-        {
-            _context = context;
-        }
+        var items = await _db.Authors
+            .AsNoTracking()
+            .Where(a => a.AuthorName != null && EF.Functions.Like(a.AuthorName, pattern, "\\"))
+            .OrderBy(a => a.AuthorName)
+            .Take(limit)
+            .Select(a => new AuthorOptionDto(a.AuthorId, a.AuthorName!))
+            .ToListAsync(ct);
 
-        // GET: Gravity/Authors
-        public async Task<IActionResult> Index()
-        {
-            var gravityContext = _context.Books.Include(b => b.Language).Include(b => b.Publisher);
-            return View(await gravityContext.ToListAsync());
-        }
-
-        // GET: Gravity/Authors/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var book = await _context.Books
-                .Include(b => b.Language)
-                .Include(b => b.Publisher)
-                .FirstOrDefaultAsync(m => m.BookId == id);
-            if (book == null)
-            {
-                return NotFound();
-            }
-
-            return View(book);
-        }
-
-        // GET: Gravity/Authors/Create
-        public IActionResult Create()
-        {
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId");
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId");
-            return View();
-        }
-
-        // POST: Gravity/Authors/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("BookId,Title,Isbn13,LanguageId,NumPages,PublicationDate,PublisherId")] Book book)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Add(book);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId", book.LanguageId);
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId", book.PublisherId);
-            return View(book);
-        }
-
-        // GET: Gravity/Authors/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var book = await _context.Books.FindAsync(id);
-            if (book == null)
-            {
-                return NotFound();
-            }
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId", book.LanguageId);
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId", book.PublisherId);
-            return View(book);
-        }
-
-        // POST: Gravity/Authors/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("BookId,Title,Isbn13,LanguageId,NumPages,PublicationDate,PublisherId")] Book book)
-        {
-            if (id != book.BookId)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(book);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!BookExists(book.BookId))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["LanguageId"] = new SelectList(_context.BookLanguages, "LanguageId", "LanguageId", book.LanguageId);
-            ViewData["PublisherId"] = new SelectList(_context.Publishers, "PublisherId", "PublisherId", book.PublisherId);
-            return View(book);
-        }
-
-        // GET: Gravity/Authors/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var book = await _context.Books
-                .Include(b => b.Language)
-                .Include(b => b.Publisher)
-                .FirstOrDefaultAsync(m => m.BookId == id);
-            if (book == null)
-            {
-                return NotFound();
-            }
-
-            return View(book);
-        }
-
-        // POST: Gravity/Authors/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var book = await _context.Books.FindAsync(id);
-            if (book != null)
-            {
-                _context.Books.Remove(book);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        private bool BookExists(int id)
-        {
-            return _context.Books.Any(e => e.BookId == id);
-        }
+        return Ok(items);
     }
 }
+
+public record AuthorOptionDto(int Id, string Name);

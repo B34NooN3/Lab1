@@ -39,6 +39,8 @@ builder.Services.ConfigureApplicationCookie(o =>
 {
     o.LoginPath = "/Account/Login";
     o.AccessDeniedPath = "/Account/AccessDenied";
+    o.Events.OnRedirectToLogin = ctx => ApiAwareRedirect(ctx.HttpContext, ctx.RedirectUri, StatusCodes.Status401Unauthorized);
+    o.Events.OnRedirectToAccessDenied = ctx => ApiAwareRedirect(ctx.HttpContext, ctx.RedirectUri, StatusCodes.Status403Forbidden);
 });
 
 builder.Services.AddScoped<IBookService, BookService>();
@@ -104,10 +106,20 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Book}/{action=Index}/{id?}");
 
-using (var scope = app.Services.CreateScope())
+if (!app.Environment.IsEnvironment("Testing"))
 {
+    using var scope = app.Services.CreateScope();
     await DbSeeder.InitializeAsync(scope.ServiceProvider);
 }
 
 app.Run();
+
+static Task ApiAwareRedirect(HttpContext http, string redirectUri, int apiStatus)
+{
+    if (http.Request.Path.StartsWithSegments("/api")) http.Response.StatusCode = apiStatus;
+    else http.Response.Redirect(redirectUri);
+    return Task.CompletedTask;
+}
+public partial class Program { }
+
 
