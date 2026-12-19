@@ -4,12 +4,10 @@ using BookStore.Web.Middleware;
 using BookStore.Web.Data;
 using Microsoft.EntityFrameworkCore;
 using BookStore.Web.Gravity.Data;
-
-
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews(o => o.Filters.Add<GlobalExceptionFilter>());
 builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddSingleton<RequestStats>();
@@ -19,18 +17,35 @@ builder.Services.AddDbContext<AppDbContext>(o =>
 builder.Services.AddDbContext<GravityContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
 
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(o =>
+{
+    o.Password.RequiredLength = 8;
+    o.Password.RequireDigit = true;
+    o.Password.RequireUppercase = true;
+    o.Password.RequireNonAlphanumeric = false;
+    o.User.RequireUniqueEmail = true;
+    o.Lockout.MaxFailedAccessAttempts = 5;
+})
+.AddEntityFrameworkStores<AppDbContext>()
+.AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.LoginPath = "/Account/Login";
+    o.AccessDeniedPath = "/Account/AccessDenied";
+});
 
 builder.Services.AddScoped<IBookService, BookService>();
+
 var app = builder.Build();
 app.UseMiddleware<RequestTimingMiddleware>();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
 app.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}");
 
 app.UseHttpsRedirection();
@@ -38,6 +53,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
@@ -55,7 +71,6 @@ app.MapControllerRoute(
     pattern: "docs/{*path}",
     defaults: new { controller = "Book", action = "Docs" });
 
-//Lab 3
 app.MapAreaControllerRoute(
     "gravity-area",
     "Gravity",
@@ -69,4 +84,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Book}/{action=Index}/{id?}");
 
+using (var scope = app.Services.CreateScope())
+{
+    await DbSeeder.InitializeAsync(scope.ServiceProvider);
+}
+
 app.Run();
+
