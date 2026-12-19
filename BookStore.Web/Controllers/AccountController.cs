@@ -1,4 +1,5 @@
 ﻿using BookStore.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -67,4 +68,31 @@ public class AccountController : Controller
 
     [HttpGet]
     public IActionResult AccessDenied() => View();
+
+    [Authorize]
+    [HttpGet]
+    public IActionResult Manage() => View();
+
+    [Authorize]
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Manage(ChangePasswordViewModel vm)
+    {
+        if (!ModelState.IsValid) return View(vm);
+
+        var user = await _users.GetUserAsync(User);
+        if (user is null) return RedirectToAction(nameof(Login));
+
+        var result = await _users.ChangePasswordAsync(user, vm.CurrentPassword, vm.NewPassword);
+        if (result.Succeeded)
+        {
+            await _signIn.RefreshSignInAsync(user);
+            TempData["Success"] = "Hasło zostało zmienione.";
+            return RedirectToAction(nameof(Manage));
+        }
+
+        foreach (var error in result.Errors)
+            ModelState.AddModelError("", error.Description);
+
+        return View(vm);
+    }
 }

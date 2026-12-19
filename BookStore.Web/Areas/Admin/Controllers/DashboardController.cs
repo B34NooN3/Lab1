@@ -1,9 +1,11 @@
 ﻿using BookStore.Web.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BookStore.Web.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize(Policy = "AdminOnly")]
 public class DashboardController : Controller
 {
     private readonly PublisherReportRepository _reportRepo;

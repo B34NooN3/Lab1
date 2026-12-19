@@ -18,6 +18,9 @@ public static class DbSeeder
         if (!await roles.RoleExistsAsync("Admin"))
             await roles.CreateAsync(new IdentityRole("Admin"));
 
+        if (!await roles.RoleExistsAsync("Editor"))
+            await roles.CreateAsync(new IdentityRole("Editor"));
+
         var admin = await users.FindByEmailAsync("admin@bookstore.local");
         if (admin is null)
         {

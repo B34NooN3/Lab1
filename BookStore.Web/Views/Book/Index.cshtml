@@ -4,7 +4,10 @@
 
 
 
-<a asp-action="Create" class="btn btn-primary mb-3">+ Dodaj książkę</a>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-action="Create" class="btn btn-primary">Dodaj książkę</a>
+}
 
 <form method="get" asp-action="Index" class="mb-3">
     <input type="text" name="search" value="@ViewBag.Search" placeholder="Szukaj..." />

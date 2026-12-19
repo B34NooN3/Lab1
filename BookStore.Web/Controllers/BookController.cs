@@ -2,6 +2,7 @@ using System.Text;
 using BookStore.Web.Filters;
 using BookStore.Web.Models;
 using BookStore.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ActionConstraints;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
@@ -11,7 +12,6 @@ namespace BookStore.Web.Controllers;
 [ServiceFilter(typeof(LogActionFilter))]
 public class BookController : Controller
 {
-    // Lab 3 + Lab 4
     private readonly IActionDescriptorCollectionProvider _provider;
     private readonly IBookService _books;
 
@@ -21,13 +21,10 @@ public class BookController : Controller
         _books = books;
     }
 
-    // GET /Book/Hello → zwykły tekst
     public IActionResult Hello() => Content("Witaj w BookStore!", "text/plain; charset=utf-8");
 
-    // GET /Book/Status?code=418 → dowolny kod statusu
     public IActionResult Status(int code = 200) => StatusCode(code);
 
-    // Lab 3 routing + Lab 4 (pobieranie z bazy)
     [HttpGet("Book/Details/{id:int}")]
     public async Task<IActionResult> Details(int id)
     {
@@ -38,19 +35,15 @@ public class BookController : Controller
         return View(book);
     }
 
-    // (1) query string: /Book/Echo?name=Ala&count=3
     public IActionResult Echo([FromQuery] string name = "nieznajomy", [FromQuery] int count = 1) =>
         Content(string.Join("\n", Enumerable.Repeat($"Cześć, {name}!", Math.Clamp(count, 1, 20))));
 
-    // (2) zmienna ścieżki: /Book/Square/7
     public IActionResult Square(int id) => Content($"{id}^2 = {id * id}");
 
-    // (3) ciało żądania JSON: POST /Book/Import
     [HttpPost]
     public IActionResult Import([FromBody] BookDto dto) =>
         Json(new { received = dto.Title, dto.Isbn, dto.Price });
 
-    // (4) surowy obiekt Request
     public IActionResult Inspect()
     {
         var sb = new StringBuilder();
@@ -66,8 +59,6 @@ public class BookController : Controller
 
     public IActionResult Health() => Json(new { status = "ok", time = DateTime.Now });
 
-    // === LAB 4: PEŁNY CRUD ===
-
     public async Task<IActionResult> Index(int page = 1, int pageSize = 5, string? search = null, string? sort = null, string? dir = null)
     {
         if (page < 1) page = 1;
@@ -79,11 +70,13 @@ public class BookController : Controller
         return View(paged);
     }
 
+    [Authorize]
     public IActionResult Create()
     {
         return View(new BookFormViewModel());
     }
 
+    [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(BookFormViewModel vm)
@@ -109,6 +102,7 @@ public class BookController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Policy = "CanEdit")]
     public async Task<IActionResult> Edit(int id)
     {
         var book = await _books.GetByIdAsync(id);
@@ -129,6 +123,7 @@ public class BookController : Controller
         return View(vm);
     }
 
+    [Authorize(Policy = "CanEdit")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, BookFormViewModel vm)
@@ -158,6 +153,7 @@ public class BookController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Policy = "CanDeleteBooks")]
     public async Task<IActionResult> Delete(int id)
     {
         var book = await _books.GetByIdAsync(id);
@@ -167,6 +163,7 @@ public class BookController : Controller
         return View(book);
     }
 
+    [Authorize(Policy = "CanDeleteBooks")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -175,8 +172,6 @@ public class BookController : Controller
         TempData["Success"] = "Usunięto książkę.";
         return RedirectToAction(nameof(Index));
     }
-
-    // === LAB 3 ===
 
     public IActionResult Docs(string path) => Content($"path = {path}");
 
@@ -208,5 +203,11 @@ public class BookController : Controller
     public IActionResult Archive(int year, int month)
     {
         return Content($"Wyświetlam książki z roku: {year}");
+    }
+    public IActionResult Xss(string? comment, bool unsafeMode = false)
+    {
+        ViewBag.Comment = comment;
+        ViewBag.Unsafe = unsafeMode;
+        return View();
     }
 }

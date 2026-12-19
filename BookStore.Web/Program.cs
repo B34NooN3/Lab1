@@ -5,10 +5,16 @@ using BookStore.Web.Data;
 using Microsoft.EntityFrameworkCore;
 using BookStore.Web.Gravity.Data;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews(o => o.Filters.Add<GlobalExceptionFilter>());
+builder.Services.AddControllersWithViews(o =>
+{
+    o.Filters.Add<GlobalExceptionFilter>();
+    o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
+
 builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddSingleton<RequestStats>();
 builder.Services.AddScoped<PublisherReportRepository>();
@@ -37,6 +43,14 @@ builder.Services.ConfigureApplicationCookie(o =>
 
 builder.Services.AddScoped<IBookService, BookService>();
 
+builder.Services.AddAuthorization(o =>
+{
+    o.AddPolicy("AdminOnly", p => p.RequireRole("Admin"));
+    o.AddPolicy("CanDeleteBooks", p => p.RequireClaim("permission", "books.delete"));
+    o.AddPolicy("CanEdit", p => p.RequireRole("Admin", "Editor"));
+});
+
+
 var app = builder.Build();
 app.UseMiddleware<RequestTimingMiddleware>();
 
@@ -49,6 +63,12 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}");
 
 app.UseHttpsRedirection();
+app.Use(async (ctx, next) =>
+{
+    ctx.Response.Headers["Content-Security-Policy"] =
+        "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com";
+    await next();
+});
 app.UseStaticFiles();
 
 app.UseRouting();
